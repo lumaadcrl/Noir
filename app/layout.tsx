@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-//import "./globals.css";
+import { Martel, Martel_Sans } from "next/font/google";
+import "./globals.css";
 import Header from "@/components/Header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const martelSans = Martel_Sans({
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
+  variable: "--font-martel-sans",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const martel = Martel({
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
+  variable: "--font-martel",
 });
 
 export const metadata: Metadata = {
@@ -18,14 +20,16 @@ export const metadata: Metadata = {
   description: "Local Premium Barbershop",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${martelSans.variable} ${martel.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header branding="/brand-logo.png"/>
+        <Header branding="/brand-logo.png" />
         {children}
       </body>
     </html>
