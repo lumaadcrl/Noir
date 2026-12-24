@@ -18,6 +18,9 @@ const martel = Martel({
 export const metadata: Metadata = {
   title: "Noir",
   description: "Local Premium Barbershop",
+    icons: {
+    icon: "/brand-identity.png",
+  },
 };
 
 export default function RootLayout({
