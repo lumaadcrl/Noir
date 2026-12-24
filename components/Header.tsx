@@ -1,10 +1,14 @@
 import Link from "next/link"
 
-const Header = () => {
+type props = {
+  branding: string;
+};
+
+const Header = ({branding}: props) => {
   return (
     <header>
         <Link href="/">
-            <img src="" alt="noir"/>
+            <img src={branding} alt="noir"/>
             <h2>Noir</h2>
         </Link>
         <nav>
@@ -14,9 +18,9 @@ const Header = () => {
             <Link href="/booking">Booking</Link>
             <Link href="/contact">Contact</Link>
         </nav>
-        <button>
+        <Link href="/booking">
             Book Reservations
-        </button>
+        </Link>
     </header>
   )
 }
