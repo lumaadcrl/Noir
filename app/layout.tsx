@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Martel, Martel_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const martelSans = Martel_Sans({
   weight: ["400", "600", "700"],
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Header branding="/brand-logo.png" />
         {children}
+        <Footer branding="/brand-logo.png" />
       </body>
     </html>
   );
