@@ -12,6 +12,14 @@ type props = {
   branding: string;
 };
 
+const navigationLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/barbers", label: "Barbers" },
+  { href: "/booking", label: "Booking" },
+  { href: "/contact", label: "Contact" },
+];
+
 const Footer = ({branding}: props) => {
   return (
     <footer className="relative left-1/2 mt-10 w-screen -translate-x-1/2 bg-[#1C0F0A] text-[#FDE7D3] p-16">
@@ -35,11 +43,15 @@ const Footer = ({branding}: props) => {
             </div>
             <div className="flex flex-col gap-3.5">
                 <h1 className="font-bold mb-2 text-2xl">Explore</h1>
-                <Link href="/" className="hover:font-semibold transition-all duration-200 ease-in">Home</Link>
-                <Link href="/services" className="hover:font-semibold transition-all duration-200 ease-in">Services</Link>
-                <Link href="/barbers" className="hover:font-semibold transition-all duration-200 ease-in">Barbers</Link>
-                <Link href="/booking" className="hover:font-semibold transition-all duration-200 ease-in">Booking</Link>
-                <Link href="/contact" className="hover:font-semibold transition-all duration-200 ease-in">Contact</Link>
+                {navigationLinks.map(({ href, label }) => (
+                <Link
+                    key={href}
+                    href={href}
+                    className="border-b-2 border-transparent transition-colors duration-200 ease-in hover:border-[#1C0F0A]"
+                >
+                    {label}
+                </Link>
+                ))}
             </div>
             <div className="flex flex-col gap-3.5">
                 <h3 className="font-bold mb-2 text-2xl">Visit Us</h3>
