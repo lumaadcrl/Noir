@@ -22,7 +22,7 @@ const navigationLinks = [
 
 const Footer = ({branding}: props) => {
   return (
-    <footer className="relative left-1/2 mt-10 w-screen -translate-x-1/2 bg-[#1C0F0A] p-6 text-[#FDE7D3] sm:p-8 lg:p-16">
+    <footer className="relative mt-10 w-full bg-[#1C0F0A] p-6 text-[#FDE7D3] sm:p-8 lg:p-16">
         <div className="mb-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:flex lg:justify-between">
             <div className="flex flex-col gap-2.5">
                 <Link href="/" className="flex items-center gap-2.5">

@@ -3,7 +3,7 @@ import Link from "next/link";
 const Hero = () => {
   return (
     <section
-      className="relative left-1/2 flex min-h-[75vh] w-screen -translate-x-1/2 items-center bg-cover bg-center bg-no-repeat"
+      className="relative flex min-h-[75vh] w-full items-center bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage:
           "linear-gradient(rgba(28, 15, 10, 0.6), rgba(28, 15, 10, 0.4)), url('/hero-barbershop.png')",

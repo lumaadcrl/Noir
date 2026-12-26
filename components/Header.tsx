@@ -22,7 +22,7 @@ export default function Header({ branding }: Props) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`relative left-1/2 flex w-screen -translate-x-1/2 items-center justify-between bg-[#1C0F0A] p-6 text-[#FDE7D3] ${menuOpen ? "z-50" : ""}`}>
+    <header className={`relative flex w-full items-center justify-between bg-[#1C0F0A] p-6 text-[#FDE7D3] ${menuOpen ? "z-50" : ""}`}>
       <Link href="/" className="flex items-center gap-2.5" onClick={closeMenu}>
         <Image
           src={branding}

@@ -41,7 +41,7 @@ const MeetBarbers = () => {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
           {barbers.map((barber) => (
             <article key={barber.name} className="group">
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div className="relative aspect-3/4 overflow-hidden">
                 <Image
                   src={barber.image}
                   alt={barber.name}
