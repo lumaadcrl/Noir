@@ -23,7 +23,7 @@ const Hero = () => {
 
         <Link
           href="/services"
-          className="mt-8 inline-block bg-background px-6 py-3 font-semibold text-text transition-colors hover:bg-accent"
+          className="mt-8 inline-block bg-background px-6 py-3 font-semibold text-text transition-all hover:bg-accent hover:scale-105 hover:border-accent"
         >
           Explore Services
         </Link>

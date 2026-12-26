@@ -49,7 +49,7 @@ export default function Header({ branding }: Props) {
 
       <Link
         href="/booking"
-        className="hidden items-center gap-2 border border-[#FDE7D3] bg-transparent px-3.5 py-2 font-semibold text-[#FDE7D3] transition-all duration-200 ease-in hover:scale-105 hover:bg-[#F97316] hover:text-[#1C0F0A] md:flex"
+        className="hidden items-center gap-2 border border-[#FDE7D3] bg-transparent px-3.5 py-2 font-semibold text-[#FDE7D3] transition-all duration-200 ease-in hover:scale-105 hover:bg-[#F97316] hover:text-[#1C0F0A] md:flex hover:border-accent"
       >
         Book Reservations
         <span
@@ -88,7 +88,7 @@ export default function Header({ branding }: Props) {
           <Link
             href="/booking"
             onClick={closeMenu}
-            className="flex items-center gap-2 border border-[#FDE7D3]/60 bg-white/5 px-3.5 py-2 font-semibold text-[#FDE7D3] transition-all duration-200 ease-in hover:bg-[#F97316] hover:text-[#1C0F0A]"
+            className="flex items-center gap-2 border border-[#FDE7D3]/60 bg-white/5 px-3.5 py-2 font-semibold text-[#FDE7D3] transition-all duration-200 ease-in hover:bg-[#F97316] hover:text-[#1C0F0A] hover:border-accent"
           >
             Book Reservations
             <span
