@@ -22,8 +22,8 @@ const navigationLinks = [
 
 const Footer = ({branding}: props) => {
   return (
-    <footer className="relative left-1/2 mt-10 w-screen -translate-x-1/2 bg-[#1C0F0A] text-[#FDE7D3] p-16">
-        <div className="flex justify justify-between mb-6">
+    <footer className="relative left-1/2 mt-10 w-screen -translate-x-1/2 bg-[#1C0F0A] p-6 text-[#FDE7D3] sm:p-8 lg:p-16">
+        <div className="mb-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:flex lg:justify-between">
             <div className="flex flex-col gap-2.5">
                 <Link href="/" className="flex items-center gap-2.5">
                     <Image
@@ -37,7 +37,7 @@ const Footer = ({branding}: props) => {
                     <h2 className="font-serif font-bold text-3xl">Noir</h2>
                 </Link>
                 <span>
-                    A premium neighborhood barbershop offering precision cuts, <br/>
+                    A premium neighborhood barbershop offering precision cuts, <br className="hidden sm:block" />
                     classic grooming, and timeless style.
                 </span>
             </div>
