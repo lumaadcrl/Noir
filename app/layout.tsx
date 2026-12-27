@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Martel, Martel_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/navigation/Header";
+import Footer from "@/components/navigation/Footer";
 
 const martelSans = Martel_Sans({
   weight: ["400", "600", "700"],
@@ -33,9 +33,9 @@ export default function RootLayout({
       className={`${martelSans.variable} ${martel.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header branding="/brand-logo.png" />
+        <Header />
         {children}
-        <Footer branding="/brand-logo.png" />
+        <Footer />
       </body>
     </html>
   );

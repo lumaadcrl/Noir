@@ -3,20 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { branding as navigationBranding, navigations } from "@/app/datas/navigation";
 
-type Props = {
-  branding: string;
-};
-
-const navigationLinks = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/barbers", label: "Barbers" },
-  { href: "/booking", label: "Booking" },
-  { href: "/contact", label: "Contact" },
-];
-
-export default function Header({ branding }: Props) {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -25,18 +14,18 @@ export default function Header({ branding }: Props) {
     <header className={`relative flex w-full items-center justify-between bg-[#1C0F0A] p-6 text-[#FDE7D3] ${menuOpen ? "z-50" : ""}`}>
       <Link href="/" className="flex items-center gap-2.5" onClick={closeMenu}>
         <Image
-          src={branding}
-          alt="Noir"
+          src={navigationBranding.logo.light}
+          alt={navigationBranding.logo.alt}
           width={40}
           height={40}
           className="h-10 w-auto"
           style={{ filter: "brightness(0) saturate(100%) invert(88%) sepia(11%) saturate(253%) hue-rotate(337deg) brightness(104%) contrast(101%) " }}
         />
-        <span className="font-serif text-3xl font-bold">Noir</span>
+        <span className="font-serif text-3xl font-bold">{navigationBranding.name}</span>
       </Link>
 
       <nav aria-label="Main navigation" className="hidden items-center gap-10 md:flex">
-        {navigationLinks.map(({ href, label }) => (
+        {navigations.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
@@ -80,7 +69,7 @@ export default function Header({ branding }: Props) {
           aria-label="Mobile navigation"
           className="absolute left-0 top-full z-60 flex w-full flex-col items-center gap-5 border border-white/10 bg-[#1C0F0A]/75 py-6 text-center text-[#FDE7D3] shadow-xl backdrop-blur-xl md:hidden"
         >
-          {navigationLinks.map(({ href, label }) => (
+          {navigations.map(({ href, label }) => (
             <Link key={href} href={href} onClick={closeMenu}>
               {label}
             </Link>
