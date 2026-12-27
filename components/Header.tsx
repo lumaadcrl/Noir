@@ -40,7 +40,7 @@ export default function Header({ branding }: Props) {
           <Link
             key={href}
             href={href}
-            className="transition-colors duration-200 ease-in"
+            className="border-b-2 border-transparent transition-all duration-200 ease-in hover:border-[#FDE7D3]"
           >
             {label}
           </Link>

@@ -1,4 +1,5 @@
 import AboutNoir from "@/components/AboutNoir";
+import BookingCTA from "@/components/BookingCTA";
 import FeaturedServices from "@/components/FeaturedServices";
 import Hero from "@/components/Hero";
 import MeetBarbers from "@/components/MeetBarbers";
@@ -10,6 +11,7 @@ export default function Home() {
         <FeaturedServices/>
         <AboutNoir/>
         <MeetBarbers/>
+        <BookingCTA/>
     </main>
   );
 }
