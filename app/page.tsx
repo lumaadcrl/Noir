@@ -1,14 +1,15 @@
-import AboutNoir from "@/components/AboutNoir";
-import FeaturedServices from "@/components/FeaturedServices";
 import MeetBarbers from "@/components/MeetBarbers";
+import Image from "next/image";
 import Link from "next/link";
 import { home as homeData } from "@/app/datas/home";
+import { headings, services as servicesData } from "@/app/datas/services";
 
 
 export default function Home() {
 
-  const { hero, bookingcta } = homeData;
-
+  const { hero, about, bookingcta } = homeData;
+  const services = servicesData;
+   
   return (
     <main>
 
@@ -36,8 +37,105 @@ export default function Home() {
         </div>
       </section>
       
-        <FeaturedServices/>
-        <AboutNoir/>
+        
+    <section className="bg-background px-6 py-20 text-text md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 text-center">
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em]">
+            {headings.heading}
+          </p>
+
+          <h2 className="mt-3 font-serif text-4xl font-bold md:text-5xl">
+            {headings.subheading}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {services.slice(0, 3).map((service) => (
+            <article key={service.name} className="overflow-hidden border border-text/20">
+              <div className="relative aspect-4/3 overflow-hidden">
+                <Image
+                  src={service.image} 
+                  alt={service.name}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="p-6">
+                <h3 className="font-serif text-2xl font-bold">{service.name}</h3>
+                <p className="mt-2 font-sans leading-relaxed">{service.description}</p>
+
+                <div className="mt-5 flex items-center justify-between border-t border-text/20 pt-4">
+                  <span className="font-sans text-xl font-semibold">${service.price}</span>
+                  <span className="font-sans text-sm">{service.duration}</span>
+                </div>
+
+                <Link
+                  href="/booking"
+                  className="mt-6 inline-flex items-center gap-2 bg-text px-5 py-3 font-sans font-semibold text-background transition-colors duration-200 hover:bg-accent hover:text-text"
+                >
+                  Book Appointment
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/services"
+            className="inline-block border border-text px-6 py-3 font-sans font-semibold transition-colors duration-200 hover:bg-text hover:text-background"
+          >
+            View All Services →
+          </Link>
+        </div>
+      </div>
+    </section>
+
+          <section className="bg-text px-6 py-20 text-background md:py-28">
+            <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2 md:gap-16">
+      
+              {/* Shop Image */}
+              <div className="relative aspect-4/3 overflow-hidden">
+                <Image
+                  src={about.left.image}
+                  alt="Interior of Noir Barbershop"
+                  fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+      
+              {/* About Content */}
+              <div>
+                <p className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+                  {about.section}
+                </p>
+      
+                <h2 className="mt-4 font-serif text-4xl font-bold md:text-5xl">
+                  {about.heading}
+                </h2>
+
+                <p className="mt-6 max-w-xl font-sans text-base leading-relaxed md:text-lg">
+                  {about.subheading.verse1}
+                </p>
+                <p className="mt-4 max-w-xl font-sans text-base leading-relaxed md:text-lg">
+                  {about.subheading.verse2}
+                </p>
+      
+                <Link
+                  href="/barbers"
+                  className="mt-8 inline-flex items-center gap-2 border border-background px-6 py-3 font-sans font-semibold transition-all duration-200 ease-in hover:text-text hover:scale-105 hover:bg-accent hover:border-accent"
+                >
+                  {about.button}
+                </Link>
+              </div>
+      
+            </div>
+          </section>
+
         <MeetBarbers/>
         
       <section

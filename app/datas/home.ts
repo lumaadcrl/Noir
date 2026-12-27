@@ -12,7 +12,10 @@ export const hero = {
 export const about ={
     section: "About Noir",
     heading: "The Art of Barbering",
-    subheading: "At Noir Barbershop, we blend traditional craftsmanship with modern style. From precision haircuts to expertly shaped beards, every service is tailored to your personal look. Step into a welcoming space where attention to detail, quality grooming, and personal style come together.",
+    subheading: {
+        verse1: " At Noir Barbershop, we blend traditional craftsmanship with modern style. From precision haircuts to expertly shaped beards, every service is tailored to yourpersonal look.",
+        verse2: "Step into a welcoming space where attention to detail, quality grooming, and personal style come together.",
+    },
     left: {
         image: "/about-noir.png",
     },
@@ -29,7 +32,6 @@ export const bookingcta = {
     },
     button: "Book Appointment →",
 };
-
 export const home = {
     hero,
     about,

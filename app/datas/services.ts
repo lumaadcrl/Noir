@@ -1,3 +1,8 @@
+export const headings = {
+  heading: "Our Services",
+  subheading: "Featured Services",
+};
+
 export const services = [
   {
     name: "Classic Cut",
