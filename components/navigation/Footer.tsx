@@ -9,6 +9,7 @@ import {
 const Footer = () => {
   const visitMetadata = metadatas.filter(({ section }) => section === "Visit Us");
   const contactMetadata = metadatas.filter(({ section }) => section === "Contact");
+  const logoSrc = navigationBranding.logo.light || navigationBranding.logo.dark;
 
   return (
     <footer className="relative mt-32 w-full bg-[#1C0F0A] p-6 text-[#FDE7D3] sm:p-8 lg:p-16">
@@ -16,7 +17,7 @@ const Footer = () => {
         <div className="flex flex-col gap-2.5">
           <Link href="/" className="flex items-center gap-2.5">
             <Image
-              src={navigationBranding.logo.light}
+              src={logoSrc}
               alt={navigationBranding.logo.alt}
               width={40}
               height={40}

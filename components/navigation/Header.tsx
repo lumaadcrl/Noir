@@ -7,6 +7,7 @@ import { branding as navigationBranding, navigations } from "@/app/datas/navigat
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const logoSrc = navigationBranding.logo.light || navigationBranding.logo.dark;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -14,7 +15,7 @@ export default function Header() {
     <header className={`relative flex w-full items-center justify-between bg-[#1C0F0A] p-6 text-[#FDE7D3] ${menuOpen ? "z-50" : ""}`}>
       <Link href="/" className="flex items-center gap-2.5" onClick={closeMenu}>
         <Image
-          src={navigationBranding.logo.light}
+          src={logoSrc}
           alt={navigationBranding.logo.alt}
           width={40}
           height={40}
