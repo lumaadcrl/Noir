@@ -7,7 +7,6 @@ async function CurrentYear() {
   await io();
   return new Date().getFullYear();
 }
-
 type props = {
   branding: string;
 };
